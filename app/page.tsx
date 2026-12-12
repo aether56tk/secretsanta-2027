@@ -121,7 +121,7 @@ export default function Home() {
         <div id="rules" className="rounded-xl border border-white/15 bg-black/25 p-5"><h3 className="mb-2 flex items-center gap-2 text-lg font-black text-[#ffd52e]"><Gift size={19}/> The rules</h3><p className="text-sm leading-6 text-white/80">One participant gives one gift and receives one gift. No one is assigned themselves. Your recipient stays secret.</p></div>
       </section>
 
-      <footer className="relative z-10 border-t border-white/10 px-5 py-6 text-center text-xs tracking-[.15em] text-white/55">JSS INSTITUTE OF SPEECH AND HEARING · DHARWAD · SECRET SANTA 2027</footer>
+      <footer className="relative z-10 border-t border-white/10 px-5 py-6 text-center text-xs tracking-[.15em] text-white/55">JSS INSTITUTE OF SPEECH AND HEARING · DHARWAD · SECRET SANTA</footer>
 
       {active && <div className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-4 backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) closeModal(); }}>
         <div className="relative w-full max-w-md border-[4px] border-[#171b15] bg-[#fff0d2] p-7 text-[#15221b] shadow-[9px_9px_0_#b51f1b]">
