@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Gift, Headphones, GraduationCap, BookOpen, AudioLines, Users, LockKeyhole, House, Info, Snowflake, X, Check, Copy } from "lucide-react";
+import { ArrowRight, Gift, Headphones, GraduationCap, BookOpen, AudioLines, Users, LockKeyhole, House, Info, Snowflake, X, Check } from "lucide-react";
 
 const groups = [
   { id: "year-1", title: "1st Year", subtitle: "BASLP", capacity: 44, icon: GraduationCap, yellow: false },
@@ -11,7 +11,7 @@ const groups = [
   { id: "msc", title: "MSc", subtitle: "Audiology & Speech-Language Pathology", capacity: 11, icon: Users, yellow: true },
 ];
 
-type Registration = { participantName: string; accessToken: string };
+type Registration = { participantName: string };
 
 export default function Home() {
   const [selected, setSelected] = useState<string | null>(null);
@@ -41,7 +41,12 @@ export default function Home() {
       );
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Registration failed. Please try again.");
-      setRegistration({ participantName: result.participantName, accessToken: result.accessToken });
+      // Keep the participant credential out of the UI. It is retained only in this browser
+      // so a future private result-retrieval flow can use it without displaying it.
+      if (result.participantId && result.accessToken) {
+        try { localStorage.setItem(`ss2026:participant:${result.participantId}`, result.accessToken); } catch {}
+      }
+      setRegistration({ participantName: result.participantName });
       setMessage("");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to register. Please try again.");
@@ -147,12 +152,9 @@ export default function Home() {
           </> : <>
             <div className="mb-4 grid h-12 w-12 place-items-center bg-[#d7edcf] text-[#22552d]"><Check/></div>
             <p className="text-xs font-black tracking-[.2em] text-[#22552d]">REGISTRATION CONFIRMED</p>
-            <h3 className="mt-2 text-3xl font-black">You're in, {registration.participantName}!</h3>
-            <p className="mt-3 text-sm leading-6 text-[#526259]">Save this private access token. You will need it to securely view your Secret Santa assignment later. It cannot be recovered if lost without admin help.</p>
-            <div className="mt-4 break-all border-2 border-dashed border-[#15221b]/30 bg-white p-3 font-mono text-xs">{registration.accessToken}</div>
-            <button onClick={copyToken} className="mt-3 flex w-full items-center justify-center gap-2 bg-[#15221b] px-5 py-3 font-black uppercase tracking-wider text-white"><Copy size={16}/> Copy private token</button>
-            {message && <p className="mt-3 text-sm font-semibold text-[#22552d]">{message}</p>}
-            <button onClick={closeModal} className="mt-3 w-full border-2 border-[#15221b] px-5 py-3 font-black uppercase tracking-wider">Close</button>
+            <h3 className="mt-2 text-3xl font-black">You're registered, {registration.participantName}!</h3>
+            <p className="mt-3 text-sm leading-6 text-[#526259]">Your name has been added to your group.</p>
+            <button onClick={closeModal} className="mt-5 w-full border-2 border-[#15221b] px-5 py-3 font-black uppercase tracking-wider">Close</button>
           </>}
         </div>
       </div>}
