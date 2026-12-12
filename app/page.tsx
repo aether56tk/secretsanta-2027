@@ -42,7 +42,7 @@ export default function Home() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Registration failed. Please try again.");
       // Keep the participant credential out of the UI. It is retained only in this browser
-      // so a future private result-retrieval flow can use it without displaying it.
+      // and cannot retrieve the result until an administrator verifies the registration.
       if (result.participantId && result.accessToken) {
         try { localStorage.setItem(`ss2026:participant:${result.participantId}`, result.accessToken); localStorage.setItem("ss2026:lastParticipantId", result.participantId); } catch {}
       }
@@ -143,8 +143,8 @@ export default function Home() {
             <div className="mb-4 grid h-12 w-12 place-items-center bg-[#d7edcf] text-[#22552d]"><Check/></div>
             <p className="text-xs font-black tracking-[.2em] text-[#22552d]">REGISTRATION CONFIRMED</p>
             <h3 className="mt-2 text-3xl font-black">You're registered, {registration.participantName}!</h3>
-            <p className="mt-3 text-sm leading-6 text-[#526259]">Your Secret Santa assignment has already been generated. You can view your recipient now on this device. Keep your private access on this device and do not share it.</p>
-            <a href={`/result?id=${registration.participantId}`} className="mt-5 flex w-full items-center justify-center gap-2 bg-[#22552d] px-5 py-3 font-black uppercase tracking-wider text-white">View my Secret Santa result <ArrowRight size={17}/></a>
+            <p className="mt-3 text-sm leading-6 text-[#526259]">Your registration has been submitted. An administrator must verify your identity before your result is unlocked. Your private access token has been saved automatically on this device.</p>
+            <a href={`/result?id=${registration.participantId}`} className="mt-5 flex w-full items-center justify-center gap-2 bg-[#22552d] px-5 py-3 font-black uppercase tracking-wider text-white">Check verification status <ArrowRight size={17}/></a>
             <button onClick={closeModal} className="mt-5 w-full border-2 border-[#15221b] px-5 py-3 font-black uppercase tracking-wider">Close</button>
           </>}
         </div>
