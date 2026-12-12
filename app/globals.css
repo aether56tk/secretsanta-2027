@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Luckiest+Guy&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #101b16; color: #fff4df; font-family: 'DM Sans', sans-serif; }
+::selection { background: #f2c14e; color: #101b16; }
+.comic-title { font-family: 'Luckiest Guy', Impact, sans-serif; letter-spacing: .02em; text-shadow: 4px 4px 0 #822a25, 7px 7px 0 #080d0b; }
+.paper-card { background: #fff4df; color: #14251d; border: 3px solid #14251d; box-shadow: 7px 7px 0 #080d0b; transform: rotate(-.35deg); }
+.paper-card:nth-child(even) { transform: rotate(.45deg); }
+.rough-border { border: 3px solid #f2c14e; box-shadow: 5px 5px 0 #080d0b; }
+.doodle { color: #f2c14e; font-family: Georgia, serif; }
+.noise { background-image: radial-gradient(rgba(255,255,255,.08) .7px, transparent .7px); background-size: 6px 6px; }
