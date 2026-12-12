@@ -70,6 +70,26 @@ export default function AdminPage() {
     } finally { setBusy(false); }
   }
 
+  async function runGroupAction(groupSlug: string, action: "set_registration" | "generate_draw", open?: boolean) {
+    setBusy(true); setError("");
+    try {
+      const supabase = getSupabase();
+      const { data } = await supabase.auth.getSession();
+      const token = data.session?.access_token;
+      if (!token) throw new Error("Please sign in again.");
+      const response = await fetch(`${supabaseUrl}/functions/v1/admin-actions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": supabaseKey, "Authorization": `Bearer ${token}` },
+        body: JSON.stringify({ action, groupSlug, ...(typeof open === "boolean" ? { open } : {}) }),
+        cache: "no-store",
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Action failed.");
+      await loadDashboard(token);
+    } catch (e) { setError(e instanceof Error ? e.message : "Action failed."); }
+    finally { setBusy(false); }
+  }
+
   async function refresh() {
     setBusy(true); setError("");
     try { await loadDashboard(); }
@@ -134,6 +154,10 @@ export default function AdminPage() {
                       <span className={`rounded-full px-3 py-1 text-xs font-bold ${group.drawStatus === "drawn" ? "bg-green-900/60 text-green-200" : "bg-amber-900/50 text-amber-200"}`}>{group.drawStatus === "drawn" ? "Draw generated" : group.registrationOpen ? "Registration open" : "Registration closed"}</span>
                     </div>
                     <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-[#ffd52e]" style={{width:`${Math.min(100, group.registered / Math.max(1, group.capacity) * 100)}%`}}/></div>
+                  </div>
+                  <div className="flex flex-wrap gap-2 border-b border-white/10 px-5 py-4">
+                    <button disabled={busy || group.drawLocked} onClick={() => runGroupAction(group.slug, "set_registration", !group.registrationOpen)} className="rounded-lg border border-white/20 px-3 py-2 text-xs font-bold disabled:opacity-40">{group.registrationOpen ? "Close registration" : "Reopen registration"}</button>
+                    <button disabled={busy || group.drawLocked || group.registered < 2 || group.registrationOpen} onClick={() => { if (confirm(`Generate and permanently lock the draw for ${group.name}?`)) runGroupAction(group.slug, "generate_draw"); }} className="rounded-lg bg-[#b51f1b] px-3 py-2 text-xs font-black disabled:opacity-40">Generate & lock draw</button>
                   </div>
                   <div className="grid gap-5 p-5">
                     <div>
