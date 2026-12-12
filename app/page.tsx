@@ -75,7 +75,8 @@ export default function Home() {
         <nav className="flex flex-wrap items-center gap-2 text-sm font-bold">
           <a href="/" className="flex items-center gap-2 rounded-full bg-[#a91816] px-5 py-3 shadow-[0_3px_0_#4b0c0b]"><House size={17}/> Home</a>
           <a href="#how" className="flex items-center gap-2 rounded-full px-4 py-3 hover:bg-white/10"><Info size={17}/> How It Works</a>
-          <a href="/result" className="flex items-center gap-2 rounded-full px-4 py-3 hover:bg-white/10"><Gift size={18}/> My Result</a>\n          <a href="#rules" className="flex items-center gap-2 rounded-full px-4 py-3 hover:bg-white/10"><Gift size={18}/> Rules</a>
+          <a href="/result" className="flex items-center gap-2 rounded-full px-4 py-3 hover:bg-white/10"><Gift size={18}/> My Result</a>
+          <a href="#rules" className="flex items-center gap-2 rounded-full px-4 py-3 hover:bg-white/10"><Gift size={18}/> Rules</a>
         </nav>
       </header>
 
