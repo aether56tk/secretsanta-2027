@@ -1,16 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Luckiest+Guy&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-:root { color-scheme: dark; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: #101b16; color: #fff4df; font-family: 'DM Sans', sans-serif; }
-::selection { background: #f2c14e; color: #101b16; }
-.comic-title { font-family: 'Luckiest Guy', Impact, sans-serif; letter-spacing: .02em; text-shadow: 4px 4px 0 #822a25, 7px 7px 0 #080d0b; }
-.paper-card { background: #fff4df; color: #14251d; border: 3px solid #14251d; box-shadow: 7px 7px 0 #080d0b; transform: rotate(-.35deg); }
-.paper-card:nth-child(even) { transform: rotate(.45deg); }
-.rough-border { border: 3px solid #f2c14e; box-shadow: 5px 5px 0 #080d0b; }
-.doodle { color: #f2c14e; font-family: Georgia, serif; }
-.noise { background-image: radial-gradient(rgba(255,255,255,.08) .7px, transparent .7px); background-size: 6px 6px; }
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#07130f;color:#fff5e8;font-family:'DM Sans',sans-serif}
+::selection{background:#ffd52e;color:#07130f}
+.comic-title{font-family:'Permanent Marker',Impact,sans-serif;letter-spacing:-.04em;text-shadow:5px 6px 0 #080a08,8px 9px 0 rgba(0,0,0,.65)}
+.comic-brush{font-family:'Permanent Marker',Impact,sans-serif;clip-path:polygon(2% 8%,98% 0,96% 82%,4% 100%)}
+.comic-snow{position:absolute;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(circle at 12% 20%,#fff 0 1px,transparent 2px),radial-gradient(circle at 72% 14%,#fff 0 1px,transparent 2px),radial-gradient(circle at 85% 48%,#fff 0 1px,transparent 2px),radial-gradient(circle at 32% 70%,#fff 0 1px,transparent 2px),radial-gradient(circle at 54% 88%,#fff 0 1px,transparent 2px);background-size:180px 180px,230px 230px,270px 270px,210px 210px,250px 250px}
+.comic-lights{position:absolute;top:85px;left:0;right:0;height:36px;border-top:2px dashed rgba(255,245,220,.5);transform:rotate(-2deg);pointer-events:none}
+.comic-lights i{position:absolute;top:-4px;width:12px;height:18px;border-radius:50%;background:#ffb43c;box-shadow:0 0 18px 7px rgba(255,150,30,.4)}
+.comic-lights i:nth-child(1){left:12%}.comic-lights i:nth-child(2){left:34%;background:#ff634d}.comic-lights i:nth-child(3){left:57%}.comic-lights i:nth-child(4){left:76%;background:#ff634d}.comic-lights i:nth-child(5){left:93%}
+.group-card{position:relative;display:flex;min-height:235px;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;padding:22px 18px 20px;text-align:center;color:#101810;border:4px solid #11140f;outline:1px solid rgba(255,255,255,.45);clip-path:polygon(2% 1%,98% 0,100% 5%,99% 95%,96% 100%,3% 98%,0 94%,1% 6%);box-shadow:8px 9px 0 rgba(0,0,0,.65);transition:transform .2s,filter .2s}
+.group-card:hover{transform:translateY(-5px) rotate(-.5deg);filter:brightness(1.05)}
+.group-card-cream{background:#fff0d9}.group-card-yellow{background:#ffd52e}
+.group-card-icon{margin-bottom:12px;color:#111810;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.12))}
+.group-card-title{min-height:72px;font-family:'Permanent Marker',Impact,sans-serif;font-size:27px;line-height:1.08}
+.group-card-title span{font-size:.85em}
+.group-enter{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:235px;margin-top:12px;border:2px solid #fff4dc;border-radius:999px;background:#a91816;padding:11px 15px;color:#fff;font-size:14px;font-weight:900;text-transform:none;box-shadow:0 3px 0 #5c0c0b;transition:background .15s,transform .15s}
+.group-enter:hover{background:#c92a24;transform:translateY(-2px)}
+.group-capacity{margin-top:12px;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:800;letter-spacing:.13em;color:#586057}
+.group-index{position:absolute;right:14px;top:12px;font-family:monospace;font-size:11px;color:#5c6259}
