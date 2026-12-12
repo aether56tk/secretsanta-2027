@@ -12,7 +12,7 @@ export default function ResultPage(){
   let active=true;
   async function load(){
    try{
-    const id=localStorage.getItem("ss2026:lastParticipantId");
+    const queryId=new URLSearchParams(window.location.search).get("id");\n    const id=queryId||localStorage.getItem("ss2026:lastParticipantId");
     const token=id?localStorage.getItem(`ss2026:participant:${id}`):null;
     if(!id||!token)throw new Error("This browser does not have your private registration credential. Please return to the device you used to register.");
     const response=await fetch(`${url}/functions/v1/participant-result`,{method:"POST",headers:{"Content-Type":"application/json","apikey":key,"Authorization":`Bearer ${token}`},body:JSON.stringify({participantId:id}),cache:"no-store"});
