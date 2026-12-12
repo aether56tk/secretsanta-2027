@@ -15,8 +15,8 @@ function getSupabase() {
 
 type Group = {
   id: string; slug: string; name: string; capacity: number; registrationOpen: boolean;
-  drawLocked: boolean; registered: number; drawStatus: string; drawnAt: string | null;
-  participants: { id: string; name: string; registered: boolean; registeredAt: string | null; participantId: string | null }[];
+  drawLocked: boolean; registered: number; verified: number; pendingVerification: number; drawStatus: string; drawnAt: string | null;
+  participants: { id: string; name: string; registered: boolean; verified: boolean; registeredAt: string | null; participantId: string | null }[];
   assignments: { giver: string; recipient: string }[];
 };
 type Dashboard = { admin: { displayName: string; email?: string }; groups: Group[] };
@@ -70,7 +70,7 @@ export default function AdminPage() {
     } finally { setBusy(false); }
   }
 
-  async function runGroupAction(groupSlug: string, action: "set_registration" | "generate_draw" | "remove_participant", open?: boolean, participantId?: string) {
+  async function runGroupAction(groupSlug: string, action: "set_registration" | "generate_draw" | "remove_participant" | "approve_registration", open?: boolean, participantId?: string) {
     setBusy(true); setError("");
     try {
       const supabase = getSupabase();
@@ -150,7 +150,7 @@ export default function AdminPage() {
                 <article key={group.id} className="overflow-hidden rounded-xl border border-white/15 bg-white/[.05]">
                   <div className="border-b border-white/10 bg-black/20 p-5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div><h2 className="text-xl font-black">{group.name}</h2><p className="mt-1 text-xs text-white/55">{group.registered} / {group.capacity} registered · {group.capacity} in automatic draw</p></div>
+                      <div><h2 className="text-xl font-black">{group.name}</h2><p className="mt-1 text-xs text-white/55">{group.verified} verified · {group.pendingVerification} awaiting identity check · {group.capacity} in draw</p></div>
                       <span className={`rounded-full px-3 py-1 text-xs font-bold ${group.drawStatus === "drawn" ? "bg-green-900/60 text-green-200" : "bg-amber-900/50 text-amber-200"}`}>{group.drawStatus === "drawn" ? "Automatic draw ready" : "Draw setup issue"}</span>
                     </div>
                     <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-[#ffd52e]" style={{width:`${Math.min(100, group.registered / Math.max(1, group.capacity) * 100)}%`}}/></div>
@@ -161,7 +161,7 @@ export default function AdminPage() {
                   <div className="grid gap-5 p-5">
                     <div>
                       <h3 className="mb-3 flex items-center gap-2 text-sm font-black text-[#ffd52e]"><Users size={16}/> Enrolled participants</h3>
-                      {group.participants.length ? <ul className="space-y-2">{group.participants.map((p,i)=><li key={p.id} className="flex items-center justify-between gap-3 text-sm"><span>{i+1}. {p.name}</span><span className="flex shrink-0 items-center gap-2">{p.registered ? <span className="text-xs text-green-300">Registered</span> : <span className="text-xs text-amber-300">Not registered</span>}{p.registered && p.registeredAt ? <span className="text-xs text-white/35">{new Date(p.registeredAt).toLocaleDateString()}</span> : null}{p.registered && p.participantId ? <button disabled={busy || group.drawLocked} onClick={() => { if (confirm("Remove " + p.name + " registration? Their draw assignment remains reserved.")) runGroupAction(group.slug, "remove_participant", undefined, p.participantId!); }} className="rounded border border-red-400/30 px-2 py-1 text-xs text-red-200 disabled:opacity-40">Remove registration</button> : null}</span></li>)}</ul> : <p className="text-sm text-white/40">No registrations yet.</p>}
+                      {group.participants.length ? <ul className="space-y-2">{group.participants.map((p,i)=><li key={p.id} className="flex items-center justify-between gap-3 text-sm"><span>{i+1}. {p.name}</span><span className="flex shrink-0 items-center gap-2">{!p.registered ? <span className="text-xs text-amber-300">Not registered</span> : p.verified ? <span className="text-xs text-green-300">Identity verified</span> : <span className="text-xs text-amber-200">Pending verification</span>}{p.registered && p.registeredAt ? <span className="text-xs text-white/35">{new Date(p.registeredAt).toLocaleDateString()}</span> : null}{p.registered && !p.verified && p.participantId ? <span className="flex gap-1"><button disabled={busy} onClick={() => { if (confirm("Confirm you have checked " + p.name + " in person and approve their access?")) runGroupAction(group.slug, "approve_registration", undefined, p.participantId!); }} className="rounded bg-green-800 px-2 py-1 text-xs text-green-100 disabled:opacity-40">Verify</button><button disabled={busy} onClick={() => { if (confirm("Reject this unverified registration for " + p.name + "? They can register again afterwards.")) runGroupAction(group.slug, "remove_participant", undefined, p.participantId!); }} className="rounded border border-red-400/30 px-2 py-1 text-xs text-red-200 disabled:opacity-40">Reject</button></span> : null}</span></li>)}</ul> : <p className="text-sm text-white/40">No registrations yet.</p>}
                     </div>
                     <div className="border-t border-white/10 pt-4">
                       <h3 className="mb-3 flex items-center gap-2 text-sm font-black text-[#ffd52e]"><Gift size={16}/> Secret Santa assignments · Admin only</h3>
