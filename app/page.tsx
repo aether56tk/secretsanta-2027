@@ -55,16 +55,6 @@ export default function Home() {
     }
   }
 
-  async function copyToken() {
-    if (!registration) return;
-    try {
-      await navigator.clipboard.writeText(registration.accessToken);
-      setMessage("Private access token copied. Keep it safe.");
-    } catch {
-      setMessage("Copy was blocked by your browser. Select and copy the token shown above.");
-    }
-  }
-
   function closeModal() {
     setSelected(null);
     setCode("");
