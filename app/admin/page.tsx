@@ -70,7 +70,7 @@ export default function AdminPage() {
     } finally { setBusy(false); }
   }
 
-  async function runGroupAction(groupSlug: string, action: "set_registration" | "generate_draw", open?: boolean) {
+  async function runGroupAction(groupSlug: string, action: "set_registration" | "generate_draw" | "remove_participant", open?: boolean, participantId?: string) {
     setBusy(true); setError("");
     try {
       const supabase = getSupabase();
@@ -80,7 +80,7 @@ export default function AdminPage() {
       const response = await fetch(`${supabaseUrl}/functions/v1/admin-actions`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "apikey": supabaseKey, "Authorization": `Bearer ${token}` },
-        body: JSON.stringify({ action, groupSlug, ...(typeof open === "boolean" ? { open } : {}) }),
+        body: JSON.stringify({ action, groupSlug, ...(typeof open === "boolean" ? { open } : {}), ...(participantId ? { participantId } : {}) }),
         cache: "no-store",
       });
       const result = await response.json();
@@ -162,7 +162,7 @@ export default function AdminPage() {
                   <div className="grid gap-5 p-5">
                     <div>
                       <h3 className="mb-3 flex items-center gap-2 text-sm font-black text-[#ffd52e]"><Users size={16}/> Enrolled participants</h3>
-                      {group.participants.length ? <ul className="space-y-2">{group.participants.map((p,i)=><li key={p.id} className="flex justify-between gap-3 text-sm"><span>{i+1}. {p.name}</span><span className="shrink-0 text-xs text-white/35">{new Date(p.registeredAt).toLocaleDateString()}</span></li>)}</ul> : <p className="text-sm text-white/40">No registrations yet.</p>}
+                      {group.participants.length ? <ul className="space-y-2">{group.participants.map((p,i)=><li key={p.id} className="flex items-center justify-between gap-3 text-sm"><span>{i+1}. {p.name}</span><span className="flex shrink-0 items-center gap-2"><span className="text-xs text-white/35">{new Date(p.registeredAt).toLocaleDateString()}</span><button disabled={busy || group.drawLocked} onClick={() => { if (confirm(`Remove ${p.name} from ${group.name}? This cannot be undone.`)) runGroupAction(group.slug, "remove_participant", undefined, p.id); }} className="rounded border border-red-400/30 px-2 py-1 text-xs text-red-200 disabled:opacity-40">Remove</button></span></li>)}</ul> : <p className="text-sm text-white/40">No registrations yet.</p>}
                     </div>
                     <div className="border-t border-white/10 pt-4">
                       <h3 className="mb-3 flex items-center gap-2 text-sm font-black text-[#ffd52e]"><Gift size={16}/> Secret Santa assignments · Admin only</h3>
