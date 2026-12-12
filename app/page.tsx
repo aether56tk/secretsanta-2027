@@ -11,7 +11,7 @@ const groups = [
   { id: "msc", title: "MSc", subtitle: "Audiology & Speech-Language Pathology", capacity: 11, icon: Users, yellow: true },
 ];
 
-type Registration = { participantName: string };
+type Registration = { participantName: string; participantId: string };
 
 export default function Home() {
   const [selected, setSelected] = useState<string | null>(null);
@@ -46,7 +46,7 @@ export default function Home() {
       if (result.participantId && result.accessToken) {
         try { localStorage.setItem(`ss2026:participant:${result.participantId}`, result.accessToken); localStorage.setItem("ss2026:lastParticipantId", result.participantId); } catch {}
       }
-      setRegistration({ participantName: result.participantName });
+      setRegistration({ participantName: result.participantName, participantId: result.participantId });
       setMessage("");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to register. Please try again.");
@@ -75,7 +75,7 @@ export default function Home() {
         <nav className="flex flex-wrap items-center gap-2 text-sm font-bold">
           <a href="/" className="flex items-center gap-2 rounded-full bg-[#a91816] px-5 py-3 shadow-[0_3px_0_#4b0c0b]"><House size={17}/> Home</a>
           <a href="#how" className="flex items-center gap-2 rounded-full px-4 py-3 hover:bg-white/10"><Info size={17}/> How It Works</a>
-          <a href="#rules" className="flex items-center gap-2 rounded-full px-4 py-3 hover:bg-white/10"><Gift size={18}/> Rules</a>
+          <a href="/result" className="flex items-center gap-2 rounded-full px-4 py-3 hover:bg-white/10"><Gift size={18}/> My Result</a>\n          <a href="#rules" className="flex items-center gap-2 rounded-full px-4 py-3 hover:bg-white/10"><Gift size={18}/> Rules</a>
         </nav>
       </header>
 
@@ -143,7 +143,7 @@ export default function Home() {
             <p className="text-xs font-black tracking-[.2em] text-[#22552d]">REGISTRATION CONFIRMED</p>
             <h3 className="mt-2 text-3xl font-black">You're registered, {registration.participantName}!</h3>
             <p className="mt-3 text-sm leading-6 text-[#526259]">Your name has been added to your group. After the draw is complete, you can securely view your assigned recipient on this device.</p>
-            <a href="/result" className="mt-5 flex w-full items-center justify-center gap-2 bg-[#22552d] px-5 py-3 font-black uppercase tracking-wider text-white">View my Secret Santa result <ArrowRight size={17}/></a>
+            <a href={`/result?id=${registration.participantId}`} className="mt-5 flex w-full items-center justify-center gap-2 bg-[#22552d] px-5 py-3 font-black uppercase tracking-wider text-white">View my Secret Santa result <ArrowRight size={17}/></a>
             <button onClick={closeModal} className="mt-5 w-full border-2 border-[#15221b] px-5 py-3 font-black uppercase tracking-wider">Close</button>
           </>}
         </div>
