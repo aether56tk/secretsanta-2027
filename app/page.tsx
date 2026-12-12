@@ -142,8 +142,8 @@ export default function Home() {
             <div className="mb-4 grid h-12 w-12 place-items-center bg-[#d7edcf] text-[#22552d]"><Check/></div>
             <p className="text-xs font-black tracking-[.2em] text-[#22552d]">REGISTRATION CONFIRMED</p>
             <h3 className="mt-2 text-3xl font-black">You're registered, {registration.participantName}!</h3>
-            <p className="mt-3 text-sm leading-6 text-[#526259]">Your registration is confirmed. Your Secret Santa assignment is already ready. Your private access token has been saved on this device so you can view only your own result.</p>
-            <a href={`/result?id=${registration.participantId}`} className="mt-5 flex w-full items-center justify-center gap-2 bg-[#22552d] px-5 py-3 font-black uppercase tracking-wider text-white">Reveal my recipient <ArrowRight size={17}/></a>
+            <p className="mt-3 text-sm leading-6 text-[#526259]">Your registration has been received. An administrator will verify your name against the official student list before your recipient is revealed. Keep this browser available; your private access token is saved on this device.</p>
+            <a href={`/result?id=${registration.participantId}`} className="mt-5 flex w-full items-center justify-center gap-2 bg-[#22552d] px-5 py-3 font-black uppercase tracking-wider text-white">Check verification status <ArrowRight size={17}/></a>
             <button onClick={closeModal} className="mt-5 w-full border-2 border-[#15221b] px-5 py-3 font-black uppercase tracking-wider">Close</button>
           </>}
         </div>
