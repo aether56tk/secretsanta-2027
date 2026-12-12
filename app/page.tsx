@@ -130,20 +130,20 @@ export default function Home() {
             <div className="mb-4 grid h-12 w-12 place-items-center bg-[#f7c83d]"><LockKeyhole/></div>
             <p className="text-xs font-black tracking-[.2em] text-[#a91816]">PRIVATE GROUP ACCESS</p>
             <h3 className="mt-2 text-3xl font-black">{active.title} {active.subtitle}</h3>
-            <p className="mt-2 text-sm text-[#526259]">Enter your group's code and your real name to register once.</p>
+            <p className="mt-2 text-sm text-[#526259]">Enter your group access code and the name exactly as it appears on the approved group list.</p>
             <form onSubmit={submitRegistration}>
               <label className="mt-5 block text-xs font-black uppercase tracking-wider">Group access code</label>
               <input required value={code} onChange={(event) => setCode(event.target.value)} type="password" autoComplete="off" placeholder="Group access code" className="mt-2 w-full border-2 border-[#15221b]/25 bg-white px-4 py-3 outline-none focus:border-[#b51f1b]"/>
               <label className="mt-4 block text-xs font-black uppercase tracking-wider">Real name</label>
-              <input required minLength={2} maxLength={100} value={name} onChange={(event) => setName(event.target.value)} type="text" autoComplete="name" placeholder="Enter your full real name" className="mt-2 w-full border-2 border-[#15221b]/25 bg-white px-4 py-3 outline-none focus:border-[#b51f1b]"/>
-              <button disabled={busy} className="mt-5 flex w-full items-center justify-center gap-2 bg-[#a91816] px-5 py-3 font-black uppercase tracking-wider text-white disabled:opacity-60">{busy ? "Registering..." : "Register Name"} <ArrowRight size={17}/></button>
+              <input required minLength={2} maxLength={100} value={name} onChange={(event) => setName(event.target.value)} type="text" autoComplete="name" placeholder="Enter your name as listed" className="mt-2 w-full border-2 border-[#15221b]/25 bg-white px-4 py-3 outline-none focus:border-[#b51f1b]"/>
+              <button disabled={busy} className="mt-5 flex w-full items-center justify-center gap-2 bg-[#a91816] px-5 py-3 font-black uppercase tracking-wider text-white disabled:opacity-60">{busy ? "Registering..." : "Complete Registration"} <ArrowRight size={17}/></button>
             </form>
             {message && <p role="alert" className="mt-4 text-sm font-semibold text-[#a91816]">{message}</p>}
           </> : <>
             <div className="mb-4 grid h-12 w-12 place-items-center bg-[#d7edcf] text-[#22552d]"><Check/></div>
             <p className="text-xs font-black tracking-[.2em] text-[#22552d]">REGISTRATION CONFIRMED</p>
             <h3 className="mt-2 text-3xl font-black">You're registered, {registration.participantName}!</h3>
-            <p className="mt-3 text-sm leading-6 text-[#526259]">Your name has been added to your group. After the draw is complete, you can securely view your assigned recipient on this device.</p>
+            <p className="mt-3 text-sm leading-6 text-[#526259]">Your Secret Santa assignment has already been generated. You can view your recipient now on this device. Keep your private access on this device and do not share it.</p>
             <a href={`/result?id=${registration.participantId}`} className="mt-5 flex w-full items-center justify-center gap-2 bg-[#22552d] px-5 py-3 font-black uppercase tracking-wider text-white">View my Secret Santa result <ArrowRight size={17}/></a>
             <button onClick={closeModal} className="mt-5 w-full border-2 border-[#15221b] px-5 py-3 font-black uppercase tracking-wider">Close</button>
           </>}
